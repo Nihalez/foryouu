@@ -25,12 +25,29 @@
             height: 100%;
             object-fit: contain;
         }
+
+        #start {
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            width: 180px;
+            height: 55px;
+            background: #00ff41;
+            color: black;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+        }
     </style>
 </head>
 
 <body>
 
-    <video id="player" autoplay muted playsinline></video>
+    <video id="player" playsinline></video>
+
+    <button id="start">START DISPLAY</button>
 
     <script>
         const videos = [
@@ -40,23 +57,31 @@
         ];
 
         let currentVideo = 0;
+
         const player = document.getElementById("player");
+        const startButton = document.getElementById("start");
 
         function playVideo() {
             player.src = videos[currentVideo];
             player.load();
 
             player.play().catch(error => {
-                console.log("Video playback error:", error);
+                console.log("Playback error:", error);
             });
         }
+
+        startButton.addEventListener("click", () => {
+            player.muted = false;
+            player.volume = 1;
+
+            startButton.style.display = "none";
+            playVideo();
+        });
 
         player.addEventListener("ended", () => {
             currentVideo = (currentVideo + 1) % videos.length;
             playVideo();
         });
-
-        playVideo();
     </script>
 
 </body>
