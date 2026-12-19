@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NANDHILATH G-MART</title>
+    <title>NANDHILATH G-MART TIRUR</title>
 
     <style>
         * {
@@ -36,7 +36,7 @@
         const videos = [
             "video111.mp4",
             "video112.mp4",
-            "video113.mp4
+            "video113.mp4"
         ];
 
         let currentVideo = 0;
@@ -44,7 +44,11 @@
 
         function playVideo() {
             player.src = videos[currentVideo];
-            player.play();
+            player.load();
+
+            player.play().catch(error => {
+                console.log("Video playback error:", error);
+            });
         }
 
         player.addEventListener("ended", () => {
